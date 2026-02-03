@@ -1,0 +1,912 @@
+!<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veronika Edition v.1.3</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.5) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.3) 0%, transparent 25%);
+            color: #e0e7ff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1, h2, .gothic {
+            font-family: 'UnifrakturMaguntia', cursive;
+            letter-spacing: 2px;
+        }
+
+        /* Custom Scrollbar for the button grid if needed on small screens */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #4c1d95;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes jitter {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(1px, 1px); }
+            50% { transform: translate(-1px, -2px); }
+            75% { transform: translate(-2px, 1px); }
+            100% { transform: translate(1px, -1px); }
+        }
+
+        .jittery-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 10px;
+            height: 10px;
+            background: #a78bfa;
+            cursor: pointer;
+            border-radius: 50%;
+            animation: jitter 0.1s infinite;
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 30, 0.85); /* Slightly more opaque for readability */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toast Styles */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none; /* Let clicks pass through if needed */
+        }
+
+        .toast {
+            background: rgba(220, 38, 38, 0.95);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            max-width: 300px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Watermark -->
+    <div class="fixed top-4 left-4 text-purple-400 text-xs opacity-60 pointer-events-none z-50 font-mono tracking-widest border border-purple-800 px-3 py-1 rounded-full">
+        Veronika Edition v.1.3 — Только для избранных
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Main Content Area -->
+    <main id="app" class="relative w-full max-w-2xl p-4 md:p-6 h-screen md:h-auto flex items-center justify-center">
+        
+        <!-- Screen 1: The Trap (Login) - Expanded -->
+        <section id="screen-login" class="glass-panel w-full max-h-[90vh] flex flex-col p-6 rounded-2xl text-center fade-in">
+            <h1 class="text-3xl md:text-4xl text-purple-300 mb-2 mt-2">Вход в Судьбу</h1>
+            <p class="text-gray-400 text-xs mb-4">Выберите метод авторизации<br><span class="text-pink-400 font-bold">(правильный только один... может быть)</span></p>
+            
+            <div class="overflow-y-auto custom-scroll pr-2 flex-grow">
+                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 md:gap-3 pb-2">
+                    <!-- Buttons generated by JS now to handle the volume easier, or hardcoded for control -->
+                    <!-- Hardcoding for specific icons/control -->
+                    <button onclick="fakeLogin('discord')" class="auth-btn group"><i data-lucide="gamepad-2"></i><span>Discord</span></button>
+                    <button onclick="fakeLogin('snapchat')" class="auth-btn group"><i data-lucide="ghost"></i><span>Snapchat</span></button>
+                    <button onclick="fakeLogin('gosuslugi')" class="auth-btn group"><i data-lucide="file-text"></i><span>Госуслуги</span></button>
+                    <button onclick="fakeLogin('tinder')" class="auth-btn group"><i data-lucide="heart"></i><span>Tinder</span></button>
+                    <button onclick="fakeLogin('tiktok')" class="auth-btn group"><i data-lucide="video"></i><span>TikTok</span></button>
+                    
+                    <button onclick="fakeLogin('instagram')" class="auth-btn group"><i data-lucide="camera"></i><span>Insta</span></button>
+                    <button onclick="fakeLogin('telegram')" class="auth-btn group"><i data-lucide="send"></i><span>Telegram</span></button>
+                    <button onclick="fakeLogin('excel')" class="auth-btn group"><i data-lucide="table"></i><span>Excel</span></button>
+                    <button onclick="fakeLogin('spotify')" class="auth-btn group"><i data-lucide="music"></i><span>Spotify</span></button>
+                    <button onclick="fakeLogin('netflix')" class="auth-btn group"><i data-lucide="tv"></i><span>Netflix</span></button>
+                    
+                    <button onclick="fakeLogin('uber')" class="auth-btn group"><i data-lucide="car"></i><span>Uber</span></button>
+                    <button onclick="fakeLogin('duolingo')" class="auth-btn group"><i data-lucide="languages"></i><span>Duolingo</span></button>
+                    <button onclick="fakeLogin('steam')" class="auth-btn group"><i data-lucide="gamepad"></i><span>Steam</span></button>
+                    <button onclick="fakeLogin('zoom')" class="auth-btn group"><i data-lucide="video-off"></i><span>Zoom</span></button>
+                    <button onclick="fakeLogin('calculator')" class="auth-btn group"><i data-lucide="calculator"></i><span>Calc</span></button>
+                    
+                    <button onclick="fakeLogin('paint')" class="auth-btn group"><i data-lucide="palette"></i><span>Paint</span></button>
+                    <button onclick="fakeLogin('notepad')" class="auth-btn group"><i data-lucide="sticky-note"></i><span>Bolknot</span></button>
+                    <button onclick="fakeLogin('icq')" class="auth-btn group"><i data-lucide="message-square"></i><span>ICQ</span></button>
+                    <button onclick="fakeLogin('myspace')" class="auth-btn group"><i data-lucide="users"></i><span>MySpace</span></button>
+                    <button onclick="fakeLogin('fridge')" class="auth-btn group"><i data-lucide="snowflake"></i><span>Холодос</span></button>
+                    
+                    <button onclick="fakeLogin('cat')" class="auth-btn group"><i data-lucide="cat"></i><span>Кот</span></button>
+                    <button onclick="fakeLogin('wifi')" class="auth-btn group"><i data-lucide="wifi"></i><span>WiFi</span></button>
+                    <button onclick="fakeLogin('battery')" class="auth-btn group"><i data-lucide="battery-low"></i><span>1%</span></button>
+                    <button onclick="fakeLogin('trash')" class="auth-btn group"><i data-lucide="trash-2"></i><span>Корзина</span></button>
+                    <button onclick="fakeLogin('exit')" class="auth-btn group"><i data-lucide="log-out"></i><span>Выход</span></button>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-gray-800 flex-shrink-0">
+                <button onclick="nextScreen(4.5)" class="text-xs text-gray-500 hover:text-purple-400 underline decoration-dotted transition">
+                    Войти как гость (скучно, но работает)
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen 2: Not a Robot (Chase) -->
+        <section id="screen-robot" class="hidden glass-panel p-8 rounded-2xl text-center w-full max-w-md h-96 flex flex-col justify-between relative overflow-hidden">
+            <div>
+                <h1 class="text-3xl text-purple-300 mb-2">Проверка ауры</h1>
+                <p class="text-gray-400 text-sm">Подтверди, что ты Вероника</p>
+            </div>
+
+            <div id="robot-message" class="text-pink-500 text-sm h-6 font-bold transition-all duration-300"></div>
+
+            <button id="btn-catch-me" class="whitespace-nowrap bg-purple-600 hover:bg-purple-500 text-white px-6 py-2 rounded-full shadow-lg shadow-purple-500/50 absolute transition-all duration-100 ease-linear left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-sm font-bold">
+                Я не робот
+            </button>
+        </section>
+
+        <!-- Screen 3: Date & Time (Absurd) -->
+        <section id="screen-date" class="hidden glass-panel p-8 rounded-2xl text-center w-full max-w-md">
+            <h1 class="text-3xl text-purple-300 mb-6">Дата появления</h1>
+            <p class="text-gray-400 text-xs mb-4">Выбери дату своего появления на свет (очень точно)</p>
+            
+            <div class="flex justify-center gap-2 mb-8">
+                <!-- Day -->
+                <div class="flex flex-col items-center">
+                    <button onclick="adjustDate('day', 1)" class="text-purple-400 hover:text-white"><i data-lucide="chevron-up"></i></button>
+                    <div id="val-day" class="text-2xl font-mono my-1 w-12 bg-black/50 rounded py-1">01</div>
+                    <button onclick="adjustDate('day', -1)" class="text-purple-400 hover:text-white"><i data-lucide="chevron-down"></i></button>
+                    <span class="text-xs text-gray-500">ДД</span>
+                </div>
+                <!-- Month -->
+                <div class="flex flex-col items-center">
+                    <button onclick="adjustDate('month', 1)" class="text-purple-400 hover:text-white"><i data-lucide="chevron-up"></i></button>
+                    <div id="val-month" class="text-2xl font-mono my-1 w-12 bg-black/50 rounded py-1">01</div>
+                    <button onclick="adjustDate('month', -1)" class="text-purple-400 hover:text-white"><i data-lucide="chevron-down"></i></button>
+                    <span class="text-xs text-gray-500">ММ</span>
+                </div>
+                <!-- Year -->
+                <div class="flex flex-col items-center">
+                    <button onclick="adjustDate('year', 1)" class="text-purple-400 hover:text-white"><i data-lucide="chevron-up"></i></button>
+                    <div id="val-year" class="text-2xl font-mono my-1 w-20 bg-black/50 rounded py-1">2000</div>
+                    <button onclick="adjustDate('year', -1)" class="text-purple-400 hover:text-white"><i data-lucide="chevron-down"></i></button>
+                    <span class="text-xs text-gray-500">ГГГГ</span>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <label class="block text-gray-400 text-xs mb-2 gothic text-lg">Точное время рождения (до наносекунд)</label>
+                <input type="range" min="0" max="1000" class="w-full jittery-slider h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                <p class="text-[10px] text-gray-500 mt-2 italic">
+                    *Если не помнишь до наносекунд — это нормально. Вероника забывает своё всё время 😏
+                </p>
+            </div>
+
+            <button onclick="nextScreen(4)" class="w-full bg-gradient-to-r from-purple-900 to-indigo-900 border border-purple-500/30 py-3 rounded-lg hover:border-purple-400 transition text-purple-100">
+                Подтвердить Карму Вселенной
+            </button>
+        </section>
+
+        <!-- Screen 4: Loading (Mercury) -->
+        <section id="screen-loading" class="hidden glass-panel p-10 rounded-2xl text-center w-full max-w-md">
+            <h2 class="text-2xl text-purple-300 mb-8 gothic">Загрузка Судьбы...</h2>
+            
+            <div class="w-full bg-gray-900 rounded-full h-4 mb-4 overflow-hidden border border-gray-700">
+                <div id="progress-bar" class="bg-purple-500 h-4 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+            </div>
+            
+            <p id="loading-text" class="text-sm text-gray-300 animate-pulse">Связь с космосом...</p>
+        </section>
+
+        <!-- Screen 4b: Terms & Conditions -->
+        <section id="screen-terms" class="hidden glass-panel p-6 rounded-2xl text-center w-full max-w-md max-h-[90vh] flex flex-col">
+            <h1 class="text-2xl text-purple-300 mb-4 gothic">Условия Использования</h1>
+            <p class="text-gray-400 text-xs mb-4">Пожалуйста, прочитайте внимательно (это займет 47 часов)</p>
+            
+            <div class="overflow-y-auto custom-scroll flex-grow bg-black/30 p-4 rounded-lg mb-4 text-left">
+                <p class="text-[10px] text-gray-400 leading-relaxed">
+                    1. Вы согласны больше никогда не спрашивать у Вероники, почему она в интернете.<br><br>
+                    2. Обязуетесь считать это место местом силы и поклоняться кодексу.<br><br>
+                    3. Если вы робот — вы уже заявили об этом и должны немедленно покинуть сайт.<br><br>
+                    4. Ваша дата рождения теперь хранится у Меркурия (он забывчивый).<br><br>
+                    5. Вероника имеет право изменить эти условия в любой момент спонтанно.<br><br>
+                    6. Вы согласны, что предсказания на 47% точны, остальное — просто забавные совпадения.<br><br>
+                    7. Запрещается делиться этим сайтом с людьми, которые не оценят юмор.<br><br>
+                    8. Если сайт упал — это ретроградный Меркурий или влияние Венеры. Обычное дело.<br><br>
+                    9. Вы обязуетесь улыбнуться хотя бы один раз. Это обязательно.<br><br>
+                    10. Последний пункт: вы так и не прочитали все до конца, верно? 😏
+                </p>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="nextScreen(4)" class="flex-1 bg-red-600/50 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-xs transition">
+                    Я не согласен (выход)
+                </button>
+                <button onclick="nextScreen(5)" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg text-xs transition">
+                    Я согласен (очень)
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen 5: Class Selection -->
+        <section id="screen-class" class="hidden glass-panel p-8 rounded-2xl text-center w-full max-w-md">
+            <h1 class="text-3xl text-purple-300 mb-2 gothic">Выбор Иерархии</h1>
+            <p class="text-gray-400 text-xs mb-6">От этого зависит, сколько подсказок ты получишь</p>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="selectClass('peasant')" class="p-4 bg-gray-700/50 hover:bg-gray-600/70 rounded-lg text-center transition border border-gray-600">
+                    <div class="text-lg">🧑‍🌾</div>
+                    <div class="text-xs text-gray-300 mt-1 font-mono">КРЕСТЬЯНИН</div>
+                    <div class="text-[8px] text-gray-500 mt-1">0 подсказок</div>
+                </button>
+                <button onclick="selectClass('merchant')" class="p-4 bg-indigo-700/50 hover:bg-indigo-600/70 rounded-lg text-center transition border border-indigo-600">
+                    <div class="text-lg">🤝</div>
+                    <div class="text-xs text-indigo-300 mt-1 font-mono">ТОРГОВЕЦ</div>
+                    <div class="text-[8px] text-indigo-400 mt-1">2 подсказки</div>
+                </button>
+                <button onclick="selectClass('knight')" class="p-4 bg-yellow-700/50 hover:bg-yellow-600/70 rounded-lg text-center transition border border-yellow-600">
+                    <div class="text-lg">⚔️</div>
+                    <div class="text-xs text-yellow-300 mt-1 font-mono">РЫЦАРЬ</div>
+                    <div class="text-[8px] text-yellow-400 mt-1">5 подсказок</div>
+                </button>
+                <button onclick="selectClass('god')" class="p-4 bg-purple-700/50 hover:bg-purple-600/70 rounded-lg text-center transition border border-purple-600">
+                    <div class="text-lg">✨</div>
+                    <div class="text-xs text-purple-300 mt-1 font-mono">ВЕРОНИКА</div>
+                    <div class="text-[8px] text-purple-400 mt-1">∞ подсказок</div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen 6: Fingerprint Scan -->
+        <section id="screen-fingerprint" class="hidden glass-panel p-8 rounded-2xl text-center w-full max-w-md">
+            <h1 class="text-2xl text-purple-300 mb-2 gothic">Сканирование Отпечатка</h1>
+            <p class="text-gray-400 text-xs mb-6">Положи палец на экран (в телефоне если мобила)</p>
+            
+            <div class="flex justify-center mb-6">
+                <div id="fingerprint-circle" class="w-32 h-32 border-4 border-purple-500 rounded-full flex items-center justify-center relative overflow-hidden">
+                    <canvas id="fingerprint-canvas" width="128" height="128"></canvas>
+                    <div id="fingerprint-status" class="absolute text-2xl">🔍</div>
+                </div>
+            </div>
+            
+            <p id="scan-message" class="text-sm text-gray-300 mb-4 h-6">Сканирую...</p>
+            
+            <button id="fp-button" onclick="startFingerprint()" class="w-full bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg text-xs transition">
+                Попробовать снова
+            </button>
+        </section>
+
+        <!-- Screen 7: Access Code -->
+        <section id="screen-code" class="hidden glass-panel p-8 rounded-2xl text-center w-full max-w-md">
+            <h1 class="text-2xl text-purple-300 mb-2 gothic">Секретный Код</h1>
+            <p class="text-gray-400 text-xs mb-6">Введи код доступа (подсказка: это 4 цифры)</p>
+            
+            <div class="flex gap-2 justify-center mb-6">
+                <input id="code-digit-1" type="text" maxlength="1" class="w-12 h-12 bg-black/50 border border-purple-500 rounded text-xl text-center text-white" oninput="focusNext(this, 'code-digit-2')">
+                <input id="code-digit-2" type="text" maxlength="1" class="w-12 h-12 bg-black/50 border border-purple-500 rounded text-xl text-center text-white" oninput="focusNext(this, 'code-digit-3')">
+                <input id="code-digit-3" type="text" maxlength="1" class="w-12 h-12 bg-black/50 border border-purple-500 rounded text-xl text-center text-white" oninput="focusNext(this, 'code-digit-4')">
+                <input id="code-digit-4" type="text" maxlength="1" class="w-12 h-12 bg-black/50 border border-purple-500 rounded text-xl text-center text-white" oninput="checkCode(this)">
+            </div>
+            
+            <div class="grid grid-cols-3 gap-2 mb-4">
+                <button onclick="addDigit('0')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">0</button>
+                <button onclick="addDigit('1')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">1</button>
+                <button onclick="addDigit('2')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">2</button>
+                <button onclick="addDigit('3')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">3</button>
+                <button onclick="addDigit('4')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">4</button>
+                <button onclick="addDigit('5')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">5</button>
+                <button onclick="addDigit('6')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">6</button>
+                <button onclick="addDigit('7')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">7</button>
+                <button onclick="addDigit('8')" class="py-2 bg-indigo-900/30 hover:bg-indigo-700/50 rounded text-sm">8</button>
+            </div>
+            
+            <button onclick="clearCode()" class="w-full bg-red-900/50 hover:bg-red-800/70 text-white px-4 py-2 rounded text-xs">Очистить</button>
+            <p id="code-hint" class="text-[10px] text-gray-500 mt-3 italic">*Коды: 1234, 0000, 9999, 1111 или 2626</p>
+        </section>
+
+        <!-- Screen 7b: Email Verification -->
+        <section id="screen-email" class="hidden glass-panel p-8 rounded-2xl text-center w-full max-w-md">
+            <h1 class="text-2xl text-purple-300 mb-4 gothic">Проверка Email 📧</h1>
+            <p class="text-gray-400 text-xs mb-6">Мы отправили письмо на адрес, который ты нам не давала</p>
+            
+            <div class="mb-6 p-4 bg-indigo-900/30 rounded-lg border border-indigo-500/30">
+                <p class="text-sm text-gray-300 mb-2">Введи код из письма:</p>
+                <div class="flex gap-2 justify-center">
+                    <input type="text" class="w-12 h-12 bg-black/50 border border-purple-500 rounded text-center text-white font-mono" maxlength="1" onkeyup="if(this.value.length===1) this.nextElementSibling.focus()">
+                    <input type="text" class="w-12 h-12 bg-black/50 border border-purple-500 rounded text-center text-white font-mono" maxlength="1" onkeyup="if(this.value.length===1) this.nextElementSibling.focus()">
+                    <input type="text" class="w-12 h-12 bg-black/50 border border-purple-500 rounded text-center text-white font-mono" maxlength="1" onkeyup="if(this.value.length===1) this.nextElementSibling.focus()">
+                    <input type="text" class="w-12 h-12 bg-black/50 border border-purple-500 rounded text-center text-white font-mono" maxlength="1" onkeyup="checkEmailCode()">
+                </div>
+            </div>
+            
+            <p class="text-[10px] text-gray-500 mb-4">*Письмо может прийти через несколько часов... или никогда</p>
+            
+            <button onclick="skipEmail()" class="w-full bg-gray-700/50 hover:bg-gray-600/70 text-gray-300 px-4 py-2 rounded text-xs transition">
+                Попробовать другой способ
+            </button>
+        </section>
+        <section id="screen-clearance" class="hidden glass-panel p-8 rounded-2xl text-center w-full max-w-md">
+            <h1 class="text-2xl text-purple-300 mb-4 gothic">Уровень Допуска</h1>
+            <p class="text-gray-400 text-xs mb-6">Выбери свой уровень конфиденциальности</p>
+            
+            <div class="space-y-3">
+                <button onclick="selectClearance('unclassified')" class="w-full p-3 bg-green-900/30 hover:bg-green-800/50 border border-green-600 rounded-lg text-left transition">
+                    <div class="font-bold text-green-300 text-sm">🟢 ЗЕЛЕНЫЙ (Несекретно)</div>
+                    <div class="text-[10px] text-green-400">Все могут видеть, включая кота</div>
+                </button>
+                
+                <button onclick="selectClearance('confidential')" class="w-full p-3 bg-yellow-900/30 hover:bg-yellow-800/50 border border-yellow-600 rounded-lg text-left transition">
+                    <div class="font-bold text-yellow-300 text-sm">🟡 ЖЕЛТЫЙ (Конфиденциально)</div>
+                    <div class="text-[10px] text-yellow-400">Только для друзей Вероники</div>
+                </button>
+                
+                <button onclick="selectClearance('secret')" class="w-full p-3 bg-red-900/30 hover:bg-red-800/50 border border-red-600 rounded-lg text-left transition">
+                    <div class="font-bold text-red-300 text-sm">🔴 КРАСНЫЙ (Секретно)</div>
+                    <div class="text-[10px] text-red-400">Только для избранных, одна на миллион</div>
+                </button>
+                
+                <button onclick="selectClearance('toplevel')" class="w-full p-3 bg-purple-900/30 hover:bg-purple-800/50 border border-purple-600 rounded-lg text-left transition">
+                    <div class="font-bold text-purple-300 text-sm">🟣 ФИОЛЕТОВЫЙ (Космос)</div>
+                    <div class="text-[10px] text-purple-400">За границами человеческого понимания</div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen 8b: Destiny Question -->
+        <section id="screen-destiny" class="hidden glass-panel p-8 rounded-2xl text-center w-full max-w-md">
+            <h1 class="text-2xl text-purple-300 mb-4 gothic">Вопрос о Судьбе</h1>
+            <p class="text-gray-400 text-xs mb-6">Ответь честно... если ты можешь 😏</p>
+            
+            <div id="destiny-question" class="mb-6 text-base text-gray-200 min-h-12"></div>
+            
+            <div class="space-y-2">
+                <button id="destiny-btn-1" onclick="answerDestiny(0)" class="w-full p-3 bg-indigo-900/30 hover:bg-indigo-700/50 border border-indigo-500/20 rounded-lg text-sm transition"></button>
+                <button id="destiny-btn-2" onclick="answerDestiny(1)" class="w-full p-3 bg-indigo-900/30 hover:bg-indigo-700/50 border border-indigo-500/20 rounded-lg text-sm transition"></button>
+                <button id="destiny-btn-3" onclick="answerDestiny(2)" class="w-full p-3 bg-indigo-900/30 hover:bg-indigo-700/50 border border-indigo-500/20 rounded-lg text-sm transition"></button>
+            </div>
+        </section>
+
+        <!-- Screen 9: Final -->
+        <section id="screen-final" class="hidden glass-panel p-8 rounded-2xl text-center border-2 border-purple-500/20 shadow-2xl shadow-purple-900/20 w-full max-w-md">
+            <div class="mb-6 flex justify-center">
+                <div class="p-4 bg-purple-900/30 rounded-full border border-purple-500/50">
+                    <i data-lucide="sparkles" class="w-10 h-10 text-purple-300"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-4xl mb-4 gothic text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300">
+                Твоё Предсказание
+            </h1>
+            
+            <div class="min-h-[100px] flex items-center justify-center">
+                <p id="prediction-text" class="text-lg text-gray-100 leading-relaxed font-light">
+                    <!-- Text inserted via JS -->
+                </p>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-purple-900/50">
+                <p class="text-xs text-purple-400 opacity-70 mb-4 font-mono">
+                    P.S. Используй этот сайт для своего гитхаба, хехе ;)
+                </p>
+                <button onclick="location.reload()" class="px-6 py-2 border border-gray-700 rounded-full text-xs text-gray-500 hover:text-white hover:border-white transition">
+                    Попробовать еще раз (на свой страх и риск)
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- Data & State ---
+        const predictions = [
+            "Сегодня идеальный день, чтобы заказать пиццу и ничего не решать.",
+            "Звезды говорят, что ты самая классная, но заставлять тебя тыкать на кнопки было весело.",
+            "Твое счастливое число — количество твоих непрочитанных сообщений в Телеграме.",
+            "В ближайшие 24 часа тебе обязательно улыбнется один очень симпатичный человек (автор этого сайта).",
+            "Вероника, предсказание скрыто, потому что ты слишком часто промахивалась по кнопке 'Я не робот'.",
+            "Осторожно! Твой уровень харизмы сегодня превышает допустимые нормы.",
+            "Вселенная решила, что сегодня тебе можно всё. Даже то самое пирожное.",
+            "🔮 Меркурий в полном порядке. Совет звёзд: отправь эту ссылку другу и смотри, как он мучается.",
+            "Астрологи говорят, что ты родилась в идеальный момент. Момент создания этого сайта был менее идеален.",
+            "Твоя энергия совместима с энергией этого сайта на 100%. Или это просто ошибка алгоритма?",
+            "⚡ ВНИМАНИЕ! Уровень удачи критически высок. Остерегайся спонтанных покупок!"
+        ];
+
+        // Button style helper (injected via CSS class above, just logic here)
+        // Adding styles dynamically to auth buttons for consistency
+        document.querySelectorAll('.auth-btn').forEach(btn => {
+            btn.className = "bg-indigo-900/30 hover:bg-indigo-700/50 p-3 rounded-xl flex flex-col items-center justify-center gap-1 border border-indigo-500/20 transition duration-200 h-20 w-full";
+            const span = btn.querySelector('span');
+            if(span) span.className = "text-[10px] text-gray-300 group-hover:text-white";
+            const icon = btn.querySelector('i');
+            if(icon) icon.setAttribute('class', "w-5 h-5 text-indigo-400 group-hover:text-purple-300 mb-1");
+        });
+        lucide.createIcons(); // Re-run for dynamic changes
+
+        const fakeAppMessages = {
+            'discord': "Вероничка, ну мы же говорили — эта контора больше не работает!",
+            'snapchat': "Фильтры с собачьими ушами закончились на складе.",
+            'gosuslugi': "Вероника, не жми сюда, у нас обед!",
+            'facebook': "Ошибка доступа: У вас слишком хорошая аура для Фейсбука.",
+            'tinder': "Ошибка: Идеальная пара уже найдена (это ты).",
+            'tiktok': "Ты слишком умная для этой кнопки.",
+            'instagram': "VPN не включен. Попробуй голубиную почту.",
+            'telegram': "Дуров лично просил тебя не заходить сегодня.",
+            'excel': "Не сегодня! Закрой таблицу и иди отдыхай.",
+            'spotify': "Твой музыкальный вкус слишком хорош для этой версии.",
+            'netflix': "Ты сама себе сериал, зачем тебе подписка?",
+            'uber': "Такси на Марс приедет через 15 лет.",
+            'duolingo': "Сова злится, что ты не учила испанский.",
+            'steam': "Скидок нет, но вы держитесь.",
+            'zoom': "Камера выключена, микрофон сломан, ура!",
+            'calculator': "2 + 2 = Ты великолепна.",
+            'paint': "Нарисуй свою судьбу сама (но не здесь).",
+            'notepad': "Запиши: 'Я супер'. Сохрани и закрой.",
+            'icq': "Олдскулы свело? Выпей воды.",
+            'myspace': "Том всё ещё твой единственный друг здесь.",
+            'fridge': "Внимание: Вкусняшки обнаружены.",
+            'cat': "Мяу? Мяу. (Доступ запрещен)",
+            'wifi': "Связь с космосом нестабильна.",
+            'battery': "Твоя энергия на 100%, не прибедняйся.",
+            'trash': "Эй! Ты не мусор, ты сокровище!",
+            'exit': "Выхода нет. Только вперед, к звездам!"
+        };
+
+        const robotTaunts = [
+            "Вероника, не злись!",
+            "Звезды следят...",
+            "Ну почти!",
+            "Мимо!",
+            "Ой, не успела",
+            "Лови меня!",
+            "Хе-хе-хе",
+            "Ещё разок",
+            "Скорость 100lvl",
+            "Не сдавайся!"
+        ];
+
+        const btnLabels = [
+            "Я не робот",
+            "Я Вероника",
+            "Точно человек",
+            "Я устала",
+            "Мамой клянусь",
+            "100% не робот",
+            "Честно-честно",
+            "Нажми меня",
+            "Ну стой же",
+            "Я (не) робот",
+            "Дай пройти!",
+            "Бешу, да?",
+            "Хватит бегать",
+            "Я кнопка"
+        ];
+
+        let chaseAttempts = 0;
+        let dateValues = { day: 1, month: 1, year: 2000 };
+
+        // --- Core Functions ---
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerText = message;
+            container.appendChild(toast);
+            
+            // Random slightly offset for chaos effect if multiple clicks
+            const randomRot = (Math.random() - 0.5) * 5;
+            toast.style.transform = `translateX(100%) rotate(${randomRot}deg)`;
+            
+            // Force reflow for animation
+            setTimeout(() => {
+                toast.style.transform = `translateX(0) rotate(${randomRot}deg)`;
+            }, 10);
+
+            // Auto remove
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = `translateY(-20px)`;
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function nextScreen(screenIdNum) {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            
+            // Logic per screen
+            if (screenIdNum === 2) initChaseGame();
+            if (screenIdNum === 4) startLoadingSequence();
+            if (screenIdNum === 6) startFingerprint();
+            if (screenIdNum === 8.5) initDestinyQuestion();
+            if (screenIdNum === 7.5) initEmailCheck();
+            
+            // Show target
+            const targetMap = {
+                1: 'login',
+                2: 'robot',
+                3: 'date',
+                4: 'loading',
+                4.5: 'terms',
+                5: 'class',
+                6: 'fingerprint',
+                7: 'code',
+                7.5: 'email',
+                8: 'clearance',
+                8.5: 'destiny',
+                9: 'final'
+            };
+            
+            const targetId = targetMap[screenIdNum]; 
+            const target = document.getElementById(`screen-${targetId}`);
+            if(target) {
+                target.classList.remove('hidden');
+                target.classList.add('fade-in');
+            }
+        }
+
+        // --- Screen 1: Login ---
+        function fakeLogin(app) {
+            showToast(fakeAppMessages[app] || "Доступ запрещен звездами.");
+        }
+
+        // --- Screen 2: Robot Chase ---
+        function initChaseGame() {
+            const btn = document.getElementById('btn-catch-me');
+            const msg = document.getElementById('robot-message');
+            const container = document.getElementById('screen-robot');
+            
+            // Reset
+            chaseAttempts = 0;
+            btn.style.position = 'absolute';
+            btn.innerText = "Я не робот";
+            
+            const moveBtn = () => {
+                if (chaseAttempts >= 10) return; // Stop running
+
+                chaseAttempts++;
+                
+                // Change Text randomly
+                btn.innerText = btnLabels[Math.floor(Math.random() * btnLabels.length)];
+
+                // Boundaries
+                const maxX = container.clientWidth - btn.clientWidth - 40;
+                const maxY = container.clientHeight - btn.clientHeight - 40;
+                
+                const randomX = Math.max(20, Math.random() * maxX);
+                const randomY = Math.max(60, Math.random() * maxY); 
+
+                btn.style.left = `${randomX}px`;
+                btn.style.top = `${randomY}px`;
+                btn.style.transform = 'none'; 
+
+                // Show taunt every 3 misses
+                if (chaseAttempts % 3 === 0) {
+                    msg.innerText = robotTaunts[Math.floor(Math.random() * robotTaunts.length)];
+                    setTimeout(() => msg.innerText = "", 1500);
+                }
+            };
+
+            // Mouseover triggers move
+            btn.addEventListener('mouseover', moveBtn);
+            // Touch triggers move (for mobile)
+            // btn.addEventListener('touchstart', (e) => { e.preventDefault(); moveBtn(); });
+            
+            // Click handler
+            btn.onclick = () => {
+                if (chaseAttempts < 10) {
+                    moveBtn(); 
+                } else {
+                    nextScreen(3);
+                }
+            };
+        }
+
+        // --- Screen 3: Date Logic ---
+        function adjustDate(type, amount) {
+            if (type === 'day') {
+                dateValues.day += amount;
+                if (dateValues.day > 31) dateValues.day = 1;
+                if (dateValues.day < 1) dateValues.day = 31;
+                document.getElementById('val-day').innerText = String(dateValues.day).padStart(2, '0');
+            }
+            if (type === 'month') {
+                dateValues.month += amount;
+                if (dateValues.month > 12) dateValues.month = 1;
+                if (dateValues.month < 1) dateValues.month = 12;
+                document.getElementById('val-month').innerText = String(dateValues.month).padStart(2, '0');
+            }
+            if (type === 'year') {
+                dateValues.year += amount;
+                document.getElementById('val-year').innerText = dateValues.year;
+            }
+        }
+
+        // --- Screen 4: Loading Troll ---
+        function startLoadingSequence() {
+            const bar = document.getElementById('progress-bar');
+            const text = document.getElementById('loading-text');
+            let width = 0;
+            let mercuTroll = false;
+
+            const interval = setInterval(() => {
+                if (width < 99 && !mercuTroll) {
+                    width += Math.random() * 5; 
+                    if (width > 99) width = 99;
+                }
+                
+                if (width >= 99 && !mercuTroll) {
+                    mercuTroll = true;
+                    text.innerText = "Вероника, подожди, ретроградный Меркурий передумывает...";
+                    text.classList.remove('text-gray-300');
+                    text.classList.add('text-red-400');
+                    
+                    setTimeout(() => {
+                        width = 15;
+                        bar.style.transition = 'width 1s ease-in-out';
+                        bar.style.width = width + '%';
+                        
+                        setTimeout(() => {
+                            text.innerText = "Пересчет кармических долгов...";
+                            text.classList.remove('text-red-400');
+                            text.classList.add('text-gray-300');
+                            bar.style.transition = 'width 0.2s linear';
+                        }, 1000);
+
+                    }, 1500);
+                    return; 
+                }
+
+                if (mercuTroll) {
+                    width += 2; 
+                    if (width >= 100) {
+                        width = 100;
+                        clearInterval(interval);
+                        setTimeout(() => showFinalPrediction(), 500);
+                    }
+                }
+
+                bar.style.width = width + '%';
+            }, 100);
+        }
+
+        // --- Screen 5: Final ---
+        function showFinalPrediction() {
+            const finalP = document.getElementById('prediction-text');
+            const randomPred = predictions[Math.floor(Math.random() * predictions.length)];
+            finalP.innerText = randomPred;
+            
+            nextScreen(9);
+        }
+
+        // --- Screen 5: Class Selection ---
+        function selectClass(classType) {
+            const classMessages = {
+                'peasant': "Ты выбрал крестьянина. Ощущаешь себя беднее? 😅",
+                'merchant': "Торговец! Теперь у тебя есть 2 подсказки и акции на жизнь.",
+                'knight': "⚔️ Ты рыцарь! Теперь защищай свой доступ смело!",
+                'god': "✨ Ты выбрала Веронику... странный выбор для самой Вероники..."
+            };
+            showToast(classMessages[classType] || "Класс выбран!");
+            nextScreen(6);
+        }
+
+        // --- Screen 6: Fingerprint ---
+        function startFingerprint() {
+            const canvas = document.getElementById('fingerprint-canvas');
+            const ctx = canvas.getContext('2d');
+            const status = document.getElementById('fingerprint-status');
+            const message = document.getElementById('scan-message');
+            const btn = document.getElementById('fp-button');
+            
+            let scanProgress = 0;
+            btn.disabled = true;
+            btn.textContent = 'Идет сканирование...';
+            
+            // Draw random lines like fingerprint
+            ctx.clearRect(0, 0, 128, 128);
+            ctx.strokeStyle = 'rgba(168, 85, 247, 0.5)';
+            ctx.lineWidth = 1;
+            
+            const interval = setInterval(() => {
+                ctx.clearRect(0, 0, 128, 128);
+                
+                for (let i = 0; i < scanProgress; i++) {
+                    ctx.beginPath();
+                    const x1 = Math.random() * 128;
+                    const y1 = Math.random() * 128;
+                    const x2 = x1 + (Math.random() - 0.5) * 50;
+                    const y2 = y1 + (Math.random() - 0.5) * 50;
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.stroke();
+                }
+                
+                scanProgress += 5;
+                
+                if (scanProgress >= 100) {
+                    clearInterval(interval);
+                    status.textContent = '✅';
+                    message.textContent = 'Палец узнан! (Вероника, это точно ты?)';
+                    message.classList.remove('text-gray-300');
+                    message.classList.add('text-green-400');
+                    btn.disabled = false;
+                    btn.textContent = 'Далее →';
+                    btn.onclick = () => nextScreen(7);
+                }
+            }, 50);
+        }
+
+        // --- Screen 7: Code Input ---
+        let currentCodeInput = '';
+        
+        function focusNext(input, nextId) {
+            if (input.value) {
+                const next = document.getElementById(nextId);
+                if (next) next.focus();
+            }
+        }
+
+        function addDigit(digit) {
+            const fields = ['code-digit-1', 'code-digit-2', 'code-digit-3', 'code-digit-4'];
+            for (let field of fields) {
+                const el = document.getElementById(field);
+                if (!el.value) {
+                    el.value = digit;
+                    currentCodeInput += digit;
+                    if (fields.indexOf(field) < fields.length - 1) {
+                        document.getElementById(fields[fields.indexOf(field) + 1]).focus();
+                    }
+                    checkCode();
+                    break;
+                }
+            }
+        }
+
+        function checkCode() {
+            const fields = ['code-digit-1', 'code-digit-2', 'code-digit-3', 'code-digit-4'];
+            const code = fields.map(f => document.getElementById(f).value).join('');
+            
+            const validCodes = ['1234', '0000', '9999', '1111', '2626'];
+            
+            if (code.length === 4) {
+                if (validCodes.includes(code)) {
+                    showToast('Код верный! Вероника одобряет. 🎉');
+                    nextScreen(7.5);
+                } else {
+                    showToast('Неверный код! Попробуй еще раз.');
+                    clearCode();
+                }
+            }
+        }
+
+        function clearCode() {
+            currentCodeInput = '';
+            ['code-digit-1', 'code-digit-2', 'code-digit-3', 'code-digit-4'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('code-digit-1').focus();
+        }
+
+        // --- Screen 7.5: Email Verification ---
+        function initEmailCheck() {
+            // Nothing special needed, just display the form
+        }
+
+        function checkEmailCode() {
+            // Any code will work, just for fun
+            showToast('✅ Код принят! (Или мы просто устали проверять)');
+            nextScreen(8);
+        }
+
+        function skipEmail() {
+            showToast('Пропускаем скучный email... умный выбор 😎');
+            nextScreen(8);
+        }
+
+        // --- Screen 8: Clearance ---
+        function selectClearance(level) {
+            const messages = {
+                'unclassified': '🟢 Публичный доступ! Даже ботам видно!',
+                'confidential': '🟡 Конфиденциально! Только для избранных!',
+                'secret': '🔴 Совершенно секретно! Будь осторожна!',
+                'toplevel': '🟣 Доступ к космическим секретам разблокирован!'
+            };
+            showToast(messages[level] || 'Уровень установлен!');
+            nextScreen(8.5);
+        }
+
+        // --- Screen 8b: Destiny Question ---
+        const destinyQuestions = [
+            {
+                q: "Как часто ты проверяешь этот сайт?",
+                a: ["Каждый день (помощь нужна)", "Когда-нибудь (авось поможет)", "В отчаянии (ничего уже не помогает)"]
+            },
+            {
+                q: "Если бы ты была сверхспособностью, что бы это было?",
+                a: ["Чтение мыслей (чтобы не коммуницировать)", "Телепортация (чтобы избежать людей)", "Замораживание времени (чтобы спать дольше)"]
+            },
+            {
+                q: "Твоя реакция на долгую очередь?",
+                a: ["😤 Буду стоять в напряженье", "🤔 Проверю телефон в 100-й раз", "😏 Вспомню этот сайт и помечтаю"]
+            },
+            {
+                q: "Если Меркурий станет ретроградным, что ты сделаешь?",
+                a: ["Спрячусь дома неделю", "Буду все переделывать трижды", "Пошлю Меркурию привет и забуду"]
+            },
+            {
+                q: "Самое важное в жизни?",
+                a: ["Успех и карьера", "Любовь и отношения", "Пицца и интернет (очень важно порядок)"]
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function initDestinyQuestion() {
+            currentQuestion = Math.floor(Math.random() * destinyQuestions.length);
+            const q = destinyQuestions[currentQuestion];
+            document.getElementById('destiny-question').textContent = q.q;
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`destiny-btn-${i + 1}`).textContent = q.a[i];
+            }
+        }
+
+        function answerDestiny(answerIdx) {
+            const answers = [
+                "🤔 Интересный выбор... звезды одобряют.",
+                "✨ Вероника читает твои мысли...",
+                "🔮 Ах, я это уже знала.",
+                "😏 Честный ответ. Редко встречается.",
+                "💫 Мудрость прошлых жизней говорит тебе привет."
+            ];
+            showToast(answers[Math.floor(Math.random() * answers.length)]);
+            nextScreen(9);
+        }
+
+    </script>
